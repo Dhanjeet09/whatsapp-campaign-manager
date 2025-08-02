@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# WhatsApp Campaign Manager 🚀
 
-## Getting Started
 
-First, run the development server:
+A full-stack SaaS app to send, manage, and track WhatsApp campaigns. Built with:
+- 🧑‍💻 Next.js + MongoDB + Redis (Upstash)
+- 🐳 Docker-ready + BullMQ queue
+- 🧩 Vercel + MongoDB Atlas + Upstash Redis (100% Free)
+
+## 🔧 Features
+
+✅ Auth with JWT  
+✅ Contacts CRUD & CSV upload  
+✅ Campaign builder & scheduler  
+✅ BullMQ queue processor  
+✅ Analytics dashboard & webhook handler  
+✅ Real-time logs with Server-Sent Events  
+✅ Free deployment with Vercel, Atlas & Upstash  
+
+---
+
+## 🛠 Setup Instructions
+
+### 1. Clone the Repo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+git clone https://github.com/yourusername/whatsapp-campaign-manager
+cd whatsapp-campaign-manager
+cp .env.example .env.local
+````
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Set Up Environment
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+* Create a free [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
+* Create a free [Upstash Redis](https://upstash.com/)
+* Add `.env.local` with your keys
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Deploy to Vercel
 
-## Learn More
+* Connect repo to [Vercel](https://vercel.com/)
+* Set environment variables (`MONGODB_URI`, `REDIS_URL`, `JWT_SECRET`)
+* Click Deploy
 
-To learn more about Next.js, take a look at the following resources:
+### 4. Run Worker
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* Push `/workers/campaignProcessor.js` to Railway or Render
+* Or run locally:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+``
+node workers/campaignProcessor.js
+``
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📬 Simulate WhatsApp Webhook
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Use Postman or curl:
+
+``
+curl -X POST https://yourdomain.vercel.app/api/webhook \
+  -H "Content-Type: application/json" \
+  -d '{"campaignId":"123","contactId":"456","event":"delivered"}'
+``
+
+---
+
+## 📂 Folder Structure
+
+``
+📁 /src/app            - Frontend pages + API routes
+📁 /models             - MongoDB models
+📁 /lib                - DB/Redis/Queue utilities
+📁 /workers            - Background queue processor
+📁 /public             - Static assets
+📄 .env.example        - Sample env file
+📄 vercel.json         - Vercel deployment config
+``
+
+---
+
+## 🆓 Deployment Stack
+
+| Layer       | Provider        | Cost |
+| ----------- | --------------- | ---- |
+| Hosting     | Vercel          | Free |
+| Database    | MongoDB Atlas   | Free |
+| Redis Queue | Upstash Redis   | Free |
+| Worker      | Render/Railway  | Free |
+| Domain/SSL  | Vercel auto URL | Free |
+
+---
+
+## 📈 Tech Stack
+
+* React / Next.js (App Router)
+* MongoDB (via Mongoose)
+* Redis + BullMQ
+* Docker & CI-ready
+* Serverless + Vercel
+
+---
+
+## 📜 License
+
+MIT
+
